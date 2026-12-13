@@ -1,0 +1,14 @@
+# Secrets and local configuration
+.env
+*.env
+postman-private-environment.json
+secrets/
+credentials/
+*.pem
+*.key
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
