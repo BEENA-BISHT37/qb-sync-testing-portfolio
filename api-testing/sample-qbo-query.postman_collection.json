@@ -1,0 +1,67 @@
+{
+  "info": {
+    "_postman_id": "b7f8e83d-5c32-4f9d-a49c-portfolio-demo0001",
+    "name": "QBO API QA Portfolio - Safe Demo",
+    "description": "Sanitized example collection. Add your own sandbox environment variables locally. No credentials are included.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Query Customers (sample)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v3/company/{{realmId}}/query?query=SELECT%20*%20FROM%20Customer%20MAXRESULTS%2010&minorversion={{minorVersion}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v3",
+            "company",
+            "{{realmId}}",
+            "query"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": "SELECT * FROM Customer MAXRESULTS 10"
+            },
+            {
+              "key": "minorversion",
+              "value": "{{minorVersion}}"
+            }
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 received', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response is JSON', function () { pm.response.to.be.json; });",
+              "pm.test('QueryResponse exists', function () { pm.expect(pm.response.json()).to.have.property('QueryResponse'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
